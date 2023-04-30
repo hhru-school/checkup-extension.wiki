@@ -1,132 +1,82 @@
 ## Пользовательские запросы/ответы
-* ### Получить задачу для решения
-**Запрос:** `[GET] contest/task/{id}`
 
-**Структура ответа:**
-
-```
-{
-  "task_id": id, // идентификатор задачи
-  "type": "T", // тип задачи ("js" | "html")
-  "description" : "", // Текстовое описание задачи в формате Markdown
-  // условия задачи. см. далее
-}
-```
-* условия для задачи на вёрстку:
-
-```
-  "screenshot" : "url" // Скриншот как картинка или как url на статический ресурс
-```
-
-* условия для задачи на js:
-
-```
-  // Поля, составляющие часть условия задачи
-  "html" : "", // html-разметка для задания
-  "css" : "", // css для задания
-  "js" : ""  // js-код для задания
-```
-
-* ### Отправить задачу на проверку
-
-* ### Прогнать открытые тесты
-
-* ### Получить статус решения
-
-* ### Получить полностью ранее отправленное решение
-
-## Администраторские запросы/ответы
-
-* ### Добавить новую задачу
-
-* ### Редактировать существующую задачу
-
-
-# Unordered
 ### Информация о пользователе
 **Запрос:** `[GET] /user/{token}`
 ```
 {
-    "success": true,
-    "body": {
-        "id": 1,
-        "roleId": 1 (user, admin),
+    "id": 1,
+    "roleId": 1 (user, admin),
 	"firstName": "Ivan",
 	"lastName": "Ivanov",
 	"email": "iva@mail.ru",
-    },
-    "messages": {}
-}
-```
-```
-{
-    "success": false,
-    "body": {},
-    "messages": {
-	"type": 1 (info, warn, error)
-	"text":	"session is not active"
-	}
 }
 ```
 
 ### Список задач доступных пользователю для решения
-**Запрос:** `[GET] contest/task`
+**Запрос:** `[GET] /tasks`
 ```
-{
-    "success": true,
-    "body": [
+[
     {
-      "id": 1,
-      "typeId": 0 (js, html),
-      "title": "Интересная задача по JS",
-      "description": "Задача на проверку базовых знаний JS, DOM API",
-      "step": 0 (inprogress, check, result),
-      "stepStatus": 0 (ok, error),
-      "active": true
+		"id": 1,
+		"typeId": 0 (js, html),
+		"title": "Интересная задача по JS",
+		"description": "Задача на проверку базовых знаний JS, DOM API",
+		"step": 0 (inprogress, check, result),
+		"stepStatus": 0 (ok, error),
+		"active": true
     },
     {
-      "id": 2,
-      "typeId": 1,
-      "title": "Интересная задача по HTML и CSS",
-      "description": "Задача на проверку базовых знаний HTML и CSS",
-      "step": 1,
-      "stepStatus": 1,
-      "active": true
+		"id": 2,
+		"typeId": 1,
+		"title": "Интересная задача по HTML и CSS",
+		"description": "Задача на проверку базовых знаний HTML и CSS",
+		"step": 1,
+		"stepStatus": 1,
+		"active": true
     }
-],
-    "messages": {}
-}
+]
 ```
 
 ### Задача для решения
-**Запрос:** `[GET] contest/task/{id}`
+**Запрос:** `[GET] /task/{id}`
+**Задача по JS:**
 ```
 {
-    "success": true,
-    "body": {
-      "id": 1,
-      "typeId": 0 (js, html),
-      "contestId": 0 (2022, 2023),
-      "title": "Интересная задача по JS",
-      "description": "Задача на проверку базовых знаний JS, DOM API",
-      "step": 0 (inprogress, check, result),
-      "stepStatus": 0 (ok, error),
-      "active": true,
-      "content": "",
-      "htmlTemplate": "",
-      "cssTemplate": "",	
-      "jsTemplate": ""	
-},
-    "messages": {}
+    "id": 1,
+    "typeId": 0 (js, html),
+    "contestId": 0 (2022, 2023),
+    "title": "Интересная задача по JS",
+    "description": "Задача на проверку базовых знаний JS, DOM API",
+    "step": 0 (inprogress, check, result),
+    "stepStatus": 0 (ok, error),
+    "active": true,
+    "content": "",
+    "htmlTemplate": "",
+    "cssTemplate": "",
+    "jsTemplate": ""
+}
+```
+**Задача по HTML:**
+```
+{
+    "id": 1,
+    "typeId": 1 (js, html),
+    "contestId": 0 (2022, 2023),
+    "title": "Интересная задача по JS",
+    "description": "Задача на проверку базовых знаний JS, DOM API",
+    "step": 0 (inprogress, check, result),
+    "stepStatus": 0 (ok, error),
+    "active": true,
+    "content": "",
+    "htmlTemplate": "",
+    "cssTemplate": ""
 }
 ```
 
 ### История решений отправленных на проверку
-**Запрос:** `[GET] contest/solution/{taskId}`
+**Запрос:** `[GET] /solution/{taskId}`
 ```
-{
-    "success": true,
-    "body": [
+[
 	{
 		"id": 1,
 		"taskId": 1,
@@ -141,58 +91,119 @@
 		"title": "Solution #1",
 		"date": "2022-05-22"
 	},
-	],
-    "messages": {}
-}
+]
 ```
 
 ### Решение к задаче
-**Запрос:** `[GET] contest/solution/{id}&{taskId}`
+**Запрос:** `[GET] /solution/{id}&{taskId}`
 ```
 {
-    "success": true,
-    "body": {
-		"id": 1,
-		"taskId": 1,
-		"statusId": 1, (success, fault)
-		"title": "Solution #2",
-		"date": "2022-05-22",
-		"htmlContent": "",
-		"cssContent": "",
-		"jsContent": "",
-	},
-    "messages": {}
+	"id": 1,
+	"taskId": 1,
+	"statusId": 1, (success, fault)
+	"title": "Solution #2",
+	"date": "2022-05-22",
+	"htmlContent": "",
+	"cssContent": "",
+	"jsContent": "",
 }
 ```
 
 ### Отправить решение на проверку
-**Запрос:** `[POST] contest/solution/{taskId}`
+**Запрос:** `[POST] /solution/{taskId}`
 **Payload:**
 ```
 {
 	"taskId": 1,
-        "solution": {
-	    "htmlContent": "",
-	    "cssContent": "",
-	    "jsContent": "",
-        }
+	"htmlContent": "",
+	"cssContent": "",
+	"jsContent": "",
 }
 ```
 **Response:**
 ```
 {
-    "success": true,
-    "body": {
-		"id": 1,
-		"taskId": 1,
-		"statusId": 1, (check, success, fault)
-		"title": "Current solution",
-		"date": "2022-05-22"
-	},
-    "messages": {}
+	"id": 1,
+	"taskId": 1,
+	"statusId": 1, (check, success, fault)
+	"title": "Current solution",
+	"date": "2022-05-22"
 }
 ```
 
+### Новая задача
+**Запрос:** `[POST] /task`
+**Payload:**
+```
+{
+	"typeId": 0 (js, html),
+	"title": "Интересная задача по JS",
+	"description": "Задача на проверку базовых знаний JS, DOM API",
+	"contestId": 0 (2022, 2023),
+	"content": "",
+	"active": true,
+	"htmlSolution": "",
+	"cssSolution": "",
+	"jsSolution": "",
+	"htmlTemplate": "",
+	"cssTemplate": "",	
+	"jsTemplate": "",
+	"test": [
+		{
+			"id": 1,
+			"title": ""
+			"content": ""
+		}
+	]			
+}
+```
+**Response:**
+```
+{
+	"id": 1
+}
+```
+
+### Удалить задачу
+**Запрос:** `[DELETE] /task/{id}`
+```
+{}
+```
+
+### Изменить задачу
+**Запрос:** `[PUT] /task/{id}`
+**Payload:**
+```
+{
+	"typeId": 0 (js, html),
+	"title": "Интересная задача по JS",
+	"description": "Задача на проверку базовых знаний JS, DOM API",
+	"contestId": 0 (2022, 2023),
+	"content": "",
+	"active": true,
+	"htmlSolution": "",
+	"cssSolution": "",
+	"jsSolution": "",
+	"htmlTemplate": "",
+	"cssTemplate": "",	
+	"jsTemplate": "",
+	"test": [
+		{
+			"id": 1,
+			"title": ""
+			"content": ""
+		}
+	]		
+}
+```
+**Response:**
+```
+{}
+```
+
+***
+
+### Пока не нужно
 ### Результаты прохождения заданий всеми пользователями
 **Запрос:** `[GET] contest/results`
 ```
@@ -271,78 +282,6 @@
 		}
 	}
 	],
-    "messages": {}
-}
-```
-
-### Новая задача
-**Запрос:** `[POST] contest/task`
-**Payload:**
-```
-{
-	"typeId": 0 (js, html),
-        "title": "Интересная задача по JS",
-        "description": "Задача на проверку базовых знаний JS, DOM API",
-	"contestId": 0 (2022, 2023),
-	"content": "",
-	"active": true,
-	"htmlSolution": "",
-	"cssSolution": "",
-	"jsSolution": "",
-	"htmlTemplate": "",
-        "cssTemplate": "",	
-        "jsTemplate": ""	
-	"screenshot": file,
-	"test": ""			
-}
-```
-**Response:**
-```
-{
-    "success": true,
-    "body": {
-		"id": 1
-	},
-    "messages": {}
-}
-```
-
-### Удалить задачу
-**Запрос:** `[DELETE] contest/task/{id}`
-```
-{
-    "success": true,
-    "body": {},
-    "messages": {}
-}
-```
-
-### Изменить задачу
-**Запрос:** `[PUT] contest/task/{id}`
-**Payload:**
-```
-{
-	"typeId": 0 (js, html),
-        "title": "Интересная задача по JS",
-        "description": "Задача на проверку базовых знаний JS, DOM API",
-	"contestId": 0 (2022, 2023),
-	"content": "",
-	"active": true,
-	"htmlSolution": "",
-	"cssSolution": "",
-	"jsSolution": "",
-	"htmlTemplate": "",
-        "cssTemplate": "",	
-        "jsTemplate": ""	
-	"screenshot": file,
-	"test": ""			
-}
-```
-**Response:**
-```
-{
-    "success": true,
-    "body": {},
     "messages": {}
 }
 ```
