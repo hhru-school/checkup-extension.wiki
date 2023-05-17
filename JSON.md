@@ -1,24 +1,12 @@
 ## Пользовательские запросы/ответы
 
-### Информация о пользователе
-**Запрос:** `[GET] /user/{token}`
-```
-{
-    "id": 1,
-    "roleId": 1 (user, admin),
-	"firstName": "Ivan",
-	"lastName": "Ivanov",
-	"email": "iva@mail.ru",
-}
-```
-
 ### Список задач доступных пользователю для решения
-**Запрос:** `[GET] /tasks`
+**Запрос:** `[GET] /problems`
 ```
 [
     {
 		"id": 1,
-		"typeId": 0 (js, html),
+		"type": "[type]" (js, html),
 		"title": "Интересная задача по JS",
 		"description": "Задача на проверку базовых знаний JS, DOM API",
 		"step": 0 (inprogress, check, result),
@@ -27,7 +15,7 @@
     },
     {
 		"id": 2,
-		"typeId": 1,
+		"typeId": "[type]",
 		"title": "Интересная задача по HTML и CSS",
 		"description": "Задача на проверку базовых знаний HTML и CSS",
 		"step": 1,
@@ -38,13 +26,12 @@
 ```
 
 ### Задача для решения
-**Запрос:** `[GET] /task/{id}`
+**Запрос:** `[GET] /problems/{id}`
 **Задача по JS:**
 ```
 {
     "id": 1,
-    "typeId": 0 (js, html),
-    "contestId": 0 (2022, 2023),
+    "type": 0 (js, html),
     "title": "Интересная задача по JS",
     "description": "Задача на проверку базовых знаний JS, DOM API",
     "step": 0 (inprogress, check, result),
@@ -60,8 +47,7 @@
 ```
 {
     "id": 1,
-    "typeId": 1 (js, html),
-    "contestId": 0 (2022, 2023),
+    "type": 1 (js, html),
     "title": "Интересная задача по JS",
     "description": "Задача на проверку базовых знаний JS, DOM API",
     "step": 0 (inprogress, check, result),
@@ -74,20 +60,18 @@
 ```
 
 ### История решений отправленных на проверку
-**Запрос:** `[GET] /solution/{taskId}`
+**Запрос:** `[GET] /solutions/{problemId}`
 ```
 [
 	{
 		"id": 1,
-		"taskId": 1,
-		"statusId": 1, (check, success, fault)
+		"status": "[status]", (check, success, fault)
 		"title": "Solution #2",
 		"date": "2022-05-22"
 	},	
 	{
 		"id": 2,
-		"taskId": 1,
-		"statusId": 1,
+		"status": "[status]",
 		"title": "Solution #1",
 		"date": "2022-05-22"
 	},
@@ -95,12 +79,11 @@
 ```
 
 ### Решение к задаче
-**Запрос:** `[GET] /solution/{id}&{taskId}`
+**Запрос:** `[GET] /solutions/{solution_id}`
 ```
 {
 	"id": 1,
-	"taskId": 1,
-	"statusId": 1, (success, fault)
+	"status": "[status]", (success, fault)
 	"title": "Solution #2",
 	"date": "2022-05-22",
 	"htmlContent": "",
@@ -110,11 +93,11 @@
 ```
 
 ### Отправить решение на проверку
-**Запрос:** `[POST] /solution/{taskId}`
+**Запрос:** `[POST] /solutions/`
 **Payload:**
 ```
 {
-	"taskId": 1,
+	"problemId": 1,
 	"htmlContent": "",
 	"cssContent": "",
 	"jsContent": "",
@@ -124,22 +107,21 @@
 ```
 {
 	"id": 1,
-	"taskId": 1,
-	"statusId": 1, (check, success, fault)
-	"title": "Current solution",
+	"problemId": 1,
+	"status": "[status]", (check, success, fault)
+	"title": "Solution #[number]",
 	"date": "2022-05-22"
 }
 ```
 
 ### Новая задача
-**Запрос:** `[POST] /task`
+**Запрос:** `[POST] /problems`
 **Payload:**
 ```
 {
-	"typeId": 0 (js, html),
+	"type": "[type]" (js, html),
 	"title": "Интересная задача по JS",
 	"description": "Задача на проверку базовых знаний JS, DOM API",
-	"contestId": 0 (2022, 2023),
 	"content": "",
 	"active": true,
 	"htmlSolution": "",
@@ -164,21 +146,14 @@
 }
 ```
 
-### Удалить задачу
-**Запрос:** `[DELETE] /task/{id}`
-```
-{}
-```
-
 ### Изменить задачу
-**Запрос:** `[PUT] /task/{id}`
+**Запрос:** `[PUT] /problems/{id}`
 **Payload:**
 ```
 {
-	"typeId": 0 (js, html),
+	"type": "[type]" (js, html),
 	"title": "Интересная задача по JS",
 	"description": "Задача на проверку базовых знаний JS, DOM API",
-	"contestId": 0 (2022, 2023),
 	"content": "",
 	"active": true,
 	"htmlSolution": "",
