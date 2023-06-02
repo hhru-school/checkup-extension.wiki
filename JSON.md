@@ -31,7 +31,7 @@
 ```
 {
     "id": 1,
-    "type": 0 (js, html),
+    "type": "js",
     "title": "Интересная задача по JS",
     "description": "Задача на проверку базовых знаний JS, DOM API",
     "step": 0 (inprogress, check, result),
@@ -47,7 +47,7 @@
 ```
 {
     "id": 1,
-    "type": 1 (js, html),
+    "type": "html",
     "title": "Интересная задача по JS",
     "description": "Задача на проверку базовых знаний JS, DOM API",
     "step": 0 (inprogress, check, result),
